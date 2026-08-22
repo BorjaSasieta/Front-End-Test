@@ -9,8 +9,4 @@ import { Product } from '../../../../core/models/product.model';
 })
 export class DescriptionComponent {
   readonly product = input.required<Product>();
-
-  formatCamera(camera: string | string[]): string {
-    return Array.isArray(camera) ? camera.filter(Boolean).join(', ') : camera;
-  }
 }

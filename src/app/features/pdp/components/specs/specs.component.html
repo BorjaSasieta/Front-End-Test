@@ -1,0 +1,47 @@
+<div class="specs">
+  <h2 class="specs__title">Especificaciones</h2>
+  <div class="specs__list">
+    @if (product().cpu) {
+      <div class="specs__item">
+        <span class="specs__label">CPU</span>
+        <span class="specs__value">{{ product().cpu }}</span>
+      </div>
+    }
+    @if (product().ram) {
+      <div class="specs__item">
+        <span class="specs__label">RAM</span>
+        <span class="specs__value">{{ product().ram }}</span>
+      </div>
+    }
+    @if (product().os) {
+      <div class="specs__item">
+        <span class="specs__label">Sistema Operativo</span>
+        <span class="specs__value">{{ product().os }}</span>
+      </div>
+    }
+    @if (product().displayResolution) {
+      <div class="specs__item">
+        <span class="specs__label">Resolución</span>
+        <span class="specs__value">{{ product().displayResolution }}</span>
+      </div>
+    }
+    @if (product().battery) {
+      <div class="specs__item">
+        <span class="specs__label">Batería</span>
+        <span class="specs__value">{{ product().battery }}</span>
+      </div>
+    }
+    @if (product().primaryCamera) {
+      <div class="specs__item">
+        <span class="specs__label">Cámaras</span>
+        <span class="specs__value">{{ formatCamera(product().primaryCamera!) }}</span>
+      </div>
+    }
+    @if (product().dimentions) {
+      <div class="specs__item">
+        <span class="specs__label">Dimensiones</span>
+        <span class="specs__value">{{ product().dimentions }}</span>
+      </div>
+    }
+  </div>
+</div>

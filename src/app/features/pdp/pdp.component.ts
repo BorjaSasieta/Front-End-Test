@@ -4,12 +4,13 @@ import { ProductService } from '../../core/services/product.service';
 import { Product } from '../../core/models/product.model';
 import { ImageComponent } from './components/image/image.component';
 import { DescriptionComponent } from './components/description/description.component';
+import { SpecsComponent } from './components/specs/specs.component';
 import { ActionsComponent } from './components/actions/actions.component';
 
 @Component({
   selector: 'app-pdp',
   standalone: true,
-  imports: [RouterLink, ImageComponent, DescriptionComponent, ActionsComponent],
+  imports: [RouterLink, ImageComponent, DescriptionComponent, SpecsComponent, ActionsComponent],
   templateUrl: './pdp.component.html',
   styleUrls: ['./pdp.component.scss']
 })

@@ -1,0 +1,38 @@
+.specs {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.specs__title {
+  font-size: 1.25rem;
+  font-weight: 600;
+  color: var(--text);
+  margin: 0;
+}
+
+.specs__list {
+  display: flex;
+  flex-direction: column;
+}
+
+.specs__item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 8px 0;
+  border-bottom: 1px solid var(--border);
+}
+
+.specs__label {
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: var(--text-secondary);
+}
+
+.specs__value {
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--text);
+  text-align: right;
+}

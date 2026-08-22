@@ -4,49 +4,4 @@
   @if (product().price) {
     <p class="description__price">{{ product().price }}&euro;</p>
   }
-
-  <div class="description__specs">
-    @if (product().cpu) {
-      <div class="description__spec">
-        <span class="description__spec-label">CPU</span>
-        <span class="description__spec-value">{{ product().cpu }}</span>
-      </div>
-    }
-    @if (product().ram) {
-      <div class="description__spec">
-        <span class="description__spec-label">RAM</span>
-        <span class="description__spec-value">{{ product().ram }}</span>
-      </div>
-    }
-    @if (product().os) {
-      <div class="description__spec">
-        <span class="description__spec-label">Sistema Operativo</span>
-        <span class="description__spec-value">{{ product().os }}</span>
-      </div>
-    }
-    @if (product().displayResolution) {
-      <div class="description__spec">
-        <span class="description__spec-label">Resolución</span>
-        <span class="description__spec-value">{{ product().displayResolution }}</span>
-      </div>
-    }
-    @if (product().battery) {
-      <div class="description__spec">
-        <span class="description__spec-label">Batería</span>
-        <span class="description__spec-value">{{ product().battery }}</span>
-      </div>
-    }
-    @if (product().primaryCamera) {
-      <div class="description__spec">
-        <span class="description__spec-label">Cámaras</span>
-        <span class="description__spec-value">{{ formatCamera(product().primaryCamera!) }}</span>
-      </div>
-    }
-    @if (product().dimentions) {
-      <div class="description__spec">
-        <span class="description__spec-label">Dimensiones</span>
-        <span class="description__spec-value">{{ product().dimentions }}</span>
-      </div>
-    }
-  </div>
 </div>

@@ -10,6 +10,9 @@
       <a routerLink="/phones">Volver al listado</a>
     </div>
   } @else if (product()) {
+    <div class="pdp__description">
+      <app-description [product]="product()!" />
+    </div>
     <div class="pdp__content">
       <div class="pdp__left">
         @if (product()!.imgUrl) {
@@ -20,7 +23,7 @@
         }
       </div>
       <div class="pdp__right">
-        <app-description [product]="product()!" />
+        <app-specs [product]="product()!" />
         <app-actions [product]="product()!" />
       </div>
     </div>
