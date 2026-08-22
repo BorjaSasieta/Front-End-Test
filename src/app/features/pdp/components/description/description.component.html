@@ -1,0 +1,36 @@
+<div class="description">
+  <h2 class="description__brand">{{ product().brand }}</h2>
+  <h1 class="description__model">{{ product().model }}</h1>
+  <p class="description__price">{{ product().price | number:'1.2-2' }}&euro;</p>
+
+  <div class="description__specs">
+    <div class="description__spec">
+      <span class="description__spec-label">CPU</span>
+      <span class="description__spec-value">{{ product().cpu }}</span>
+    </div>
+    <div class="description__spec">
+      <span class="description__spec-label">RAM</span>
+      <span class="description__spec-value">{{ product().ram }}</span>
+    </div>
+    <div class="description__spec">
+      <span class="description__spec-label">Sistema Operativo</span>
+      <span class="description__spec-value">{{ product().os }}</span>
+    </div>
+    <div class="description__spec">
+      <span class="description__spec-label">Resolución</span>
+      <span class="description__spec-value">{{ product().displayResolution }}</span>
+    </div>
+    <div class="description__spec">
+      <span class="description__spec-label">Batería</span>
+      <span class="description__spec-value">{{ product().battery }}</span>
+    </div>
+    <div class="description__spec">
+      <span class="description__spec-label">Cámaras</span>
+      <span class="description__spec-value">{{ product().camera }}</span>
+    </div>
+    <div class="description__spec">
+      <span class="description__spec-label">Dimensiones</span>
+      <span class="description__spec-value">{{ product().dimensions }}</span>
+    </div>
+  </div>
+</div>

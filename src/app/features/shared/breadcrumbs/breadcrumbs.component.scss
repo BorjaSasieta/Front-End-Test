@@ -1,0 +1,25 @@
+.breadcrumbs {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 0.875rem;
+  color: var(--text-secondary);
+}
+
+.breadcrumbs__link {
+  color: var(--primary);
+  text-decoration: none;
+
+  &:hover {
+    text-decoration: underline;
+  }
+}
+
+.breadcrumbs__current {
+  color: var(--text-secondary);
+}
+
+.breadcrumbs__separator {
+  margin: 0 4px;
+  color: var(--border);
+}

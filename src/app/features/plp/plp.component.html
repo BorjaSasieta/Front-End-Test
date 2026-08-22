@@ -1,0 +1,28 @@
+<div class="plp container">
+  <div class="plp__header">
+    <h1 class="plp__title">Nuestros Móviles</h1>
+    <app-search (searchChange)="onSearch($event)" />
+  </div>
+
+  @if (loading()) {
+    <div class="plp__loading">
+      <span class="plp__spinner"></span>
+      <p>Cargando productos...</p>
+    </div>
+  } @else if (error()) {
+    <div class="plp__error">
+      <p>{{ error() }}</p>
+      <button (click)="loadProducts()">Reintentar</button>
+    </div>
+  } @else if (filteredProducts().length === 0) {
+    <div class="plp__empty">
+      <p>No se encontraron productos.</p>
+    </div>
+  } @else {
+    <div class="plp__grid">
+      @for (product of filteredProducts(); track product.id) {
+        <app-item [product]="product" />
+      }
+    </div>
+  }
+</div>

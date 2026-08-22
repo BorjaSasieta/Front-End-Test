@@ -1,0 +1,10 @@
+<a [routerLink]="['/phones', product().id]" class="item">
+  <div class="item__image-wrapper">
+    <img [src]="product().imageUrl" [alt]="product().model" class="item__image" />
+  </div>
+  <div class="item__info">
+    <span class="item__brand">{{ product().brand }}</span>
+    <h3 class="item__model">{{ product().model }}</h3>
+    <p class="item__price">{{ product().price | number:'1.2-2' }}&euro;</p>
+  </div>
+</a>

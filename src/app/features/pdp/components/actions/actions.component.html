@@ -1,0 +1,42 @@
+<div class="actions">
+  <div class="actions__group">
+    <label class="actions__label">Almacenamiento</label>
+    <select
+      class="actions__select"
+      [(ngModel)]="selectedStorage"
+    >
+      @for (storage of product().storageOptions; track storage.code) {
+        <option [value]="storage.code">{{ storage.label }}</option>
+      }
+    </select>
+  </div>
+
+  <div class="actions__group">
+    <label class="actions__label">Color</label>
+    <select
+      class="actions__select"
+      [(ngModel)]="selectedColor"
+    >
+      @for (color of product().colorOptions; track color.code) {
+        <option [value]="color.code">{{ color.label }}</option>
+      }
+    </select>
+  </div>
+
+  <button
+    class="actions__button"
+    [disabled]="adding()"
+    (click)="addToCart()"
+  >
+    @if (adding()) {
+      <span class="actions__spinner"></span>
+      Añadiendo...
+    } @else {
+      Añadir a la cesta
+    }
+  </button>
+
+  @if (addedSignal()) {
+    <p class="actions__success">&#10003; Producto añadido correctamente</p>
+  }
+</div>

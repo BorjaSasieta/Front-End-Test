@@ -1,0 +1,29 @@
+<div class="pdp container">
+  @if (loading()) {
+    <div class="pdp__loading">
+      <span class="pdp__spinner"></span>
+      <p>Cargando producto...</p>
+    </div>
+  } @else if (error()) {
+    <div class="pdp__error">
+      <p>{{ error() }}</p>
+      <a routerLink="/phones">Volver al listado</a>
+    </div>
+  } @else if (product()) {
+    <div class="pdp__content">
+      <div class="pdp__left">
+        <app-image
+          [imageUrl]="product()!.imageUrl"
+          [alt]="product()!.model"
+        />
+      </div>
+      <div class="pdp__right">
+        <app-description [product]="product()!" />
+        <app-actions [product]="product()!" />
+      </div>
+    </div>
+    <div class="pdp__back">
+      <a routerLink="/phones" class="pdp__back-link">&larr; Volver al listado</a>
+    </div>
+  }
+</div>

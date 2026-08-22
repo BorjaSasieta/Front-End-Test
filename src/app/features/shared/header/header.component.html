@@ -1,0 +1,19 @@
+<header class="header">
+  <div class="header__content container">
+    <div class="header__left">
+      <a routerLink="/" class="header__logo">
+        <span class="header__logo-icon">&#128241;</span>
+        <span class="header__logo-text">Phone Store</span>
+      </a>
+      <app-breadcrumbs />
+    </div>
+    <div class="header__right">
+      <div class="header__cart">
+        <span class="header__cart-icon">&#128722;</span>
+        @if (cartService.cartCount > 0) {
+          <span class="header__cart-badge">{{ cartService.cartCount }}</span>
+        }
+      </div>
+    </div>
+  </div>
+</header>

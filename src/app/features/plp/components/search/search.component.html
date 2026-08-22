@@ -1,0 +1,10 @@
+<div class="search">
+  <span class="search__icon">&#128269;</span>
+  <input
+    type="text"
+    class="search__input"
+    placeholder="Buscar por marca o modelo..."
+    [ngModel]="searchTerm()"
+    (ngModelChange)="onSearch($event)"
+  />
+</div>
