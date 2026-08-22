@@ -1,15 +1,17 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
+import { provideRouter } from '@angular/router';
 import { provideHttpClient } from '@angular/common/http';
 import { provideHttpClientTesting } from '@angular/common/http/testing';
 import { PlpComponent } from './plp.component';
 import { ProductService } from '../../core/services/product.service';
 import { Product } from '../../core/models/product.model';
 import { of } from 'rxjs';
+import type { Mocked } from 'vitest';
 
 describe('PlpComponent', () => {
   let component: PlpComponent;
   let fixture: ComponentFixture<PlpComponent>;
-  let productServiceSpy: jasmine.SpyObj<ProductService>;
+  let productServiceSpy: Mocked<ProductService>;
 
   const mockProducts: Product[] = [
     {
@@ -47,12 +49,14 @@ describe('PlpComponent', () => {
   ];
 
   beforeEach(async () => {
-    productServiceSpy = jasmine.createSpyObj('ProductService', ['getProducts']);
-    productServiceSpy.getProducts.and.returnValue(of(mockProducts));
+    productServiceSpy = {
+      getProducts: vi.fn().mockReturnValue(of(mockProducts))
+    } as unknown as Mocked<ProductService>;
 
     await TestBed.configureTestingModule({
       imports: [PlpComponent],
       providers: [
+        provideRouter([]),
         provideHttpClient(),
         provideHttpClientTesting(),
         { provide: ProductService, useValue: productServiceSpy }

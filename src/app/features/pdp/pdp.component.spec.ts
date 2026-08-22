@@ -6,11 +6,12 @@ import { PdpComponent } from './pdp.component';
 import { ProductService } from '../../core/services/product.service';
 import { Product } from '../../core/models/product.model';
 import { of } from 'rxjs';
+import type { Mocked } from 'vitest';
 
 describe('PdpComponent', () => {
   let component: PdpComponent;
   let fixture: ComponentFixture<PdpComponent>;
-  let productServiceSpy: jasmine.SpyObj<ProductService>;
+  let productServiceSpy: Mocked<ProductService>;
 
   const mockProduct: Product = {
     id: 1,
@@ -30,8 +31,9 @@ describe('PdpComponent', () => {
   };
 
   beforeEach(async () => {
-    productServiceSpy = jasmine.createSpyObj('ProductService', ['getProductById']);
-    productServiceSpy.getProductById.and.returnValue(of(mockProduct));
+    productServiceSpy = {
+      getProductById: vi.fn().mockReturnValue(of(mockProduct))
+    } as unknown as Mocked<ProductService>;
 
     await TestBed.configureTestingModule({
       imports: [PdpComponent],
@@ -45,7 +47,7 @@ describe('PdpComponent', () => {
 
     fixture = TestBed.createComponent(PdpComponent);
     component = fixture.componentInstance;
-    fixture.setInput('id', 1);
+    fixture.componentRef.setInput('id', 1);
     fixture.detectChanges();
   });
 

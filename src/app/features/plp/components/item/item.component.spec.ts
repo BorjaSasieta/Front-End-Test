@@ -32,7 +32,7 @@ describe('ItemComponent', () => {
 
     fixture = TestBed.createComponent(ItemComponent);
     component = fixture.componentInstance;
-    fixture.setInput('product', mockProduct);
+    fixture.componentRef.setInput('product', mockProduct);
     fixture.detectChanges();
   });
 

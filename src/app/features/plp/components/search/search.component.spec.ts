@@ -24,7 +24,7 @@ describe('SearchComponent', () => {
   });
 
   it('should emit search term on input change', () => {
-    spyOn(component.searchChange, 'emit');
+    vi.spyOn(component.searchChange, 'emit');
 
     component.onSearch('Samsung');
 

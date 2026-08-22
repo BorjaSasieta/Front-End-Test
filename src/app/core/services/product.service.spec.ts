@@ -2,12 +2,14 @@ import { TestBed } from '@angular/core/testing';
 import { HttpTestingController, provideHttpClientTesting } from '@angular/common/http/testing';
 import { provideHttpClient } from '@angular/common/http';
 import { ProductService } from './product.service';
-import { Product, ProductResponse } from '../models/product.model';
+import { Product } from '../models/product.model';
+import { CacheService } from './cache.service';
 import { environment } from '../../../environments/environment';
 
 describe('ProductService', () => {
   let service: ProductService;
   let httpMock: HttpTestingController;
+  let cacheService: CacheService;
 
   const mockProducts: Product[] = [
     {
@@ -53,10 +55,13 @@ describe('ProductService', () => {
     });
     service = TestBed.inject(ProductService);
     httpMock = TestBed.inject(HttpTestingController);
+    cacheService = TestBed.inject(CacheService);
+    cacheService.clear();
   });
 
   afterEach(() => {
     httpMock.verify();
+    cacheService.clear();
   });
 
   it('should be created', () => {
@@ -65,33 +70,35 @@ describe('ProductService', () => {
 
   describe('getProducts', () => {
     it('should return a list of products', () => {
-      const mockResponse: ProductResponse = {
-        products: mockProducts,
-        total: 2
-      };
-
       service.getProducts().subscribe(products => {
         expect(products.length).toBe(2);
         expect(products).toEqual(mockProducts);
       });
 
-      const req = httpMock.expectOne(`${environment.apiUrl}/products`);
+      const req = httpMock.expectOne(`${environment.apiUrl}/api/product`);
       expect(req.request.method).toBe('GET');
-      req.flush(mockResponse);
+      req.flush(mockProducts);
+    });
+
+    it('should return cached products on second call', () => {
+      service.getProducts().subscribe();
+      const req = httpMock.expectOne(`${environment.apiUrl}/api/product`);
+      req.flush(mockProducts);
+
+      service.getProducts().subscribe(products => {
+        expect(products.length).toBe(2);
+      });
+
+      httpMock.expectNone(`${environment.apiUrl}/api/product`);
     });
 
     it('should handle empty product list', () => {
-      const mockResponse: ProductResponse = {
-        products: [],
-        total: 0
-      };
-
       service.getProducts().subscribe(products => {
         expect(products.length).toBe(0);
       });
 
-      const req = httpMock.expectOne(`${environment.apiUrl}/products`);
-      req.flush(mockResponse);
+      const req = httpMock.expectOne(`${environment.apiUrl}/api/product`);
+      req.flush([]);
     });
   });
 
@@ -102,27 +109,21 @@ describe('ProductService', () => {
         expect(product.brand).toBe('Samsung');
       });
 
-      const req = httpMock.expectOne(`${environment.apiUrl}/products/1`);
+      const req = httpMock.expectOne(`${environment.apiUrl}/api/product/1`);
       expect(req.request.method).toBe('GET');
       req.flush(mockProducts[0]);
     });
-  });
 
-  describe('searchProducts', () => {
-    it('should return filtered products', () => {
-      const mockResponse: ProductResponse = {
-        products: [mockProducts[0]],
-        total: 1
-      };
+    it('should return cached product on second call', () => {
+      service.getProductById(1).subscribe();
+      const req = httpMock.expectOne(`${environment.apiUrl}/api/product/1`);
+      req.flush(mockProducts[0]);
 
-      service.searchProducts('Samsung').subscribe(products => {
-        expect(products.length).toBe(1);
-        expect(products[0].brand).toBe('Samsung');
+      service.getProductById(1).subscribe(product => {
+        expect(product.id).toBe(1);
       });
 
-      const req = httpMock.expectOne(`${environment.apiUrl}/products/search?q=Samsung`);
-      expect(req.request.method).toBe('GET');
-      req.flush(mockResponse);
+      httpMock.expectNone(`${environment.apiUrl}/api/product/1`);
     });
   });
 });

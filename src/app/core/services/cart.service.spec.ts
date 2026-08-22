@@ -45,7 +45,7 @@ describe('CartService', () => {
         expect(service.cartCount).toBe(3);
       });
 
-      const req = httpMock.expectOne(`${environment.apiUrl}/carts`);
+      const req = httpMock.expectOne(`${environment.apiUrl}/api/cart`);
       expect(req.request.method).toBe('POST');
       expect(req.request.body).toEqual({
         productId: 1,
@@ -69,7 +69,7 @@ describe('CartService', () => {
         storageCode: '256gb'
       }).subscribe();
 
-      const req = httpMock.expectOne(`${environment.apiUrl}/carts`);
+      const req = httpMock.expectOne(`${environment.apiUrl}/api/cart`);
       req.flush(mockResponse);
 
       expect(emittedCount).toBe(2);
@@ -82,7 +82,7 @@ describe('CartService', () => {
         storageCode: '128gb'
       }).subscribe();
 
-      const req1 = httpMock.expectOne(`${environment.apiUrl}/carts`);
+      const req1 = httpMock.expectOne(`${environment.apiUrl}/api/cart`);
       req1.flush({ cartCount: 1 });
 
       service.addToCart({
@@ -91,7 +91,7 @@ describe('CartService', () => {
         storageCode: '256gb'
       }).subscribe();
 
-      const req2 = httpMock.expectOne(`${environment.apiUrl}/carts`);
+      const req2 = httpMock.expectOne(`${environment.apiUrl}/api/cart`);
       req2.flush({ cartCount: 2 });
 
       expect(service.cartCount).toBe(2);

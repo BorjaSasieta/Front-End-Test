@@ -1,4 +1,4 @@
 export const environment = {
   production: true,
-  apiUrl: 'https://dummyjson.com'
+  apiUrl: 'https://itx-frontend-test.onrender.com/'
 };

@@ -9,7 +9,7 @@ import { environment } from '../../../environments/environment';
 })
 export class CartService {
   private readonly http = inject(HttpClient);
-  private readonly apiUrl = `${environment.apiUrl}/carts`;
+  private readonly apiUrl = `${environment.apiUrl}/api/cart`;
   private readonly cartCountSubject = new BehaviorSubject<number>(0);
 
   readonly cartCount$ = this.cartCountSubject.asObservable();
