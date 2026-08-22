@@ -14,20 +14,22 @@ describe('PdpComponent', () => {
   let productServiceSpy: Mocked<ProductService>;
 
   const mockProduct: Product = {
-    id: 1,
-    brand: 'Samsung',
-    model: 'Galaxy S21',
-    price: 899,
-    cpu: 'Exynos 2100',
-    ram: '8GB',
-    os: 'Android 11',
-    displayResolution: '2400x1080',
-    battery: '4000mAh',
-    camera: '12MP + 64MP + 12MP',
-    dimensions: '151.7 x 71.2 x 7.9 mm',
-    imageUrl: 'https://example.com/s21.jpg',
-    storageOptions: [{ code: '128gb', label: '128GB' }],
-    colorOptions: [{ code: 'black', label: 'Negro', hex: '#000' }]
+    id: 'ZmGrkLRPXOTpxsU4jjAcv',
+    brand: 'Acer',
+    model: 'Iconia Talk S',
+    price: '170',
+    imgUrl: 'https://itx-frontend-test.onrender.com/images/ZmGrkLRPXOTpxsU4jjAcv.jpg',
+    cpu: 'Quad-core 1.3 GHz Cortex-A53',
+    ram: '2 GB RAM',
+    os: 'Android 6.0 (Marshmallow)',
+    displayResolution: '720 x 1280 pixels',
+    battery: '3400 mAh',
+    primaryCamera: ['13 MP', 'autofocus'],
+    dimentions: '191.7 x 101 x 9.4 mm',
+    options: {
+      colors: [{ code: 1000, name: 'Black' }],
+      storages: [{ code: 2000, name: '16 GB' }, { code: 2001, name: '32 GB' }]
+    }
   };
 
   beforeEach(async () => {
@@ -47,7 +49,7 @@ describe('PdpComponent', () => {
 
     fixture = TestBed.createComponent(PdpComponent);
     component = fixture.componentInstance;
-    fixture.componentRef.setInput('id', 1);
+    fixture.componentRef.setInput('id', 'ZmGrkLRPXOTpxsU4jjAcv');
     fixture.detectChanges();
   });
 
@@ -56,23 +58,23 @@ describe('PdpComponent', () => {
   });
 
   it('should load product on init', () => {
-    expect(productServiceSpy.getProductById).toHaveBeenCalledWith(1);
+    expect(productServiceSpy.getProductById).toHaveBeenCalledWith('ZmGrkLRPXOTpxsU4jjAcv');
     expect(component.product()).toEqual(mockProduct);
   });
 
   it('should display product brand', () => {
     const compiled = fixture.nativeElement as HTMLElement;
-    expect(compiled.querySelector('.description__brand')?.textContent).toContain('Samsung');
+    expect(compiled.querySelector('.description__brand')?.textContent).toContain('Acer');
   });
 
   it('should display product model', () => {
     const compiled = fixture.nativeElement as HTMLElement;
-    expect(compiled.querySelector('.description__model')?.textContent).toContain('Galaxy S21');
+    expect(compiled.querySelector('.description__model')?.textContent).toContain('Iconia Talk S');
   });
 
   it('should display product price', () => {
     const compiled = fixture.nativeElement as HTMLElement;
-    expect(compiled.querySelector('.description__price')?.textContent).toContain('899');
+    expect(compiled.querySelector('.description__price')?.textContent).toContain('170');
   });
 
   it('should have back link to product list', () => {
@@ -84,6 +86,6 @@ describe('PdpComponent', () => {
   it('should display product image', () => {
     const compiled = fixture.nativeElement as HTMLElement;
     const img = compiled.querySelector('img');
-    expect(img?.getAttribute('src')).toBe('https://example.com/s21.jpg');
+    expect(img?.getAttribute('src')).toBe('https://itx-frontend-test.onrender.com/images/ZmGrkLRPXOTpxsU4jjAcv.jpg');
   });
 });

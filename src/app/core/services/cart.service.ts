@@ -1,6 +1,6 @@
-import { Injectable, inject } from '@angular/core';
+import { Injectable, inject, signal } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
-import { BehaviorSubject, Observable, tap } from 'rxjs';
+import { Observable, tap } from 'rxjs';
 import { AddToCartRequest, CartResponse } from '../models/cart.model';
 import { environment } from '../../../environments/environment';
 
@@ -10,17 +10,16 @@ import { environment } from '../../../environments/environment';
 export class CartService {
   private readonly http = inject(HttpClient);
   private readonly apiUrl = `${environment.apiUrl}/api/cart`;
-  private readonly cartCountSubject = new BehaviorSubject<number>(0);
 
-  readonly cartCount$ = this.cartCountSubject.asObservable();
+  private readonly _cartCount = signal(0);
 
-  get cartCount(): number {
-    return this.cartCountSubject.value;
-  }
+  readonly cartCount = this._cartCount.asReadonly();
 
   addToCart(request: AddToCartRequest): Observable<CartResponse> {
     return this.http.post<CartResponse>(this.apiUrl, request).pipe(
-      tap(response => this.cartCountSubject.next(response.cartCount))
+      tap(() => {
+        this._cartCount.update(c => c + 1);
+      })
     );
   }
 }

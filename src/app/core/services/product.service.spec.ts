@@ -13,36 +13,29 @@ describe('ProductService', () => {
 
   const mockProducts: Product[] = [
     {
-      id: 1,
-      brand: 'Samsung',
-      model: 'Galaxy S21',
-      price: 899,
-      cpu: 'Exynos 2100',
-      ram: '8GB',
-      os: 'Android 11',
-      displayResolution: '2400x1080',
-      battery: '4000mAh',
-      camera: '12MP + 64MP + 12MP',
-      dimensions: '151.7 x 71.2 x 7.9 mm',
-      imageUrl: 'https://example.com/s21.jpg',
-      storageOptions: [{ code: '128gb', label: '128GB' }],
-      colorOptions: [{ code: 'black', label: 'Negro', hex: '#000' }]
+      id: 'ZmGrkLRPXOTpxsU4jjAcv',
+      brand: 'Acer',
+      model: 'Iconia Talk S',
+      price: '170',
+      imgUrl: 'https://itx-frontend-test.onrender.com/images/ZmGrkLRPXOTpxsU4jjAcv.jpg',
+      cpu: 'Quad-core 1.3 GHz',
+      ram: '2 GB RAM',
+      os: 'Android 6.0',
+      displayResolution: '720 x 1280 pixels',
+      battery: '3400 mAh',
+      primaryCamera: ['13 MP'],
+      dimentions: '191.7 x 101 x 9.4 mm',
+      options: {
+        colors: [{ code: 1000, name: 'Black' }],
+        storages: [{ code: 2000, name: '16 GB' }, { code: 2001, name: '32 GB' }]
+      }
     },
     {
-      id: 2,
-      brand: 'Apple',
-      model: 'iPhone 13',
-      price: 999,
-      cpu: 'A15 Bionic',
-      ram: '4GB',
-      os: 'iOS 15',
-      displayResolution: '2532x1170',
-      battery: '3240mAh',
-      camera: '12MP + 12MP',
-      dimensions: '146.7 x 71.5 x 7.65 mm',
-      imageUrl: 'https://example.com/iphone13.jpg',
-      storageOptions: [{ code: '256gb', label: '256GB' }],
-      colorOptions: [{ code: 'blue', label: 'Azul', hex: '#0000FF' }]
+      id: 'cGjFJlmqNPIwU59AOcY8H',
+      brand: 'Acer',
+      model: 'Liquid Z6 Plus',
+      price: '250',
+      imgUrl: 'https://itx-frontend-test.onrender.com/images/cGjFJlmqNPIwU59AOcY8H.jpg'
     }
   ];
 
@@ -104,26 +97,26 @@ describe('ProductService', () => {
 
   describe('getProductById', () => {
     it('should return a single product', () => {
-      service.getProductById(1).subscribe(product => {
+      service.getProductById('ZmGrkLRPXOTpxsU4jjAcv').subscribe(product => {
         expect(product).toEqual(mockProducts[0]);
-        expect(product.brand).toBe('Samsung');
+        expect(product.brand).toBe('Acer');
       });
 
-      const req = httpMock.expectOne(`${environment.apiUrl}/api/product/1`);
+      const req = httpMock.expectOne(`${environment.apiUrl}/api/product/ZmGrkLRPXOTpxsU4jjAcv`);
       expect(req.request.method).toBe('GET');
       req.flush(mockProducts[0]);
     });
 
     it('should return cached product on second call', () => {
-      service.getProductById(1).subscribe();
-      const req = httpMock.expectOne(`${environment.apiUrl}/api/product/1`);
+      service.getProductById('ZmGrkLRPXOTpxsU4jjAcv').subscribe();
+      const req = httpMock.expectOne(`${environment.apiUrl}/api/product/ZmGrkLRPXOTpxsU4jjAcv`);
       req.flush(mockProducts[0]);
 
-      service.getProductById(1).subscribe(product => {
-        expect(product.id).toBe(1);
+      service.getProductById('ZmGrkLRPXOTpxsU4jjAcv').subscribe(product => {
+        expect(product.id).toBe('ZmGrkLRPXOTpxsU4jjAcv');
       });
 
-      httpMock.expectNone(`${environment.apiUrl}/api/product/1`);
+      httpMock.expectNone(`${environment.apiUrl}/api/product/ZmGrkLRPXOTpxsU4jjAcv`);
     });
   });
 });

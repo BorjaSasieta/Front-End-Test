@@ -1,32 +1,27 @@
 export interface Product {
-  id: number;
+  id: string;
   brand: string;
   model: string;
-  price: number;
-  cpu: string;
-  ram: string;
-  os: string;
-  displayResolution: string;
-  battery: string;
-  camera: string;
-  dimensions: string;
-  imageUrl: string;
-  storageOptions: StorageOption[];
-  colorOptions: ColorOption[];
+  price: string;
+  imgUrl: string;
+  cpu?: string;
+  ram?: string;
+  os?: string;
+  displayResolution?: string;
+  battery?: string;
+  primaryCamera?: string | string[];
+  secondaryCmera?: string[];
+  dimentions?: string;
+  internalMemory?: string[];
+  options?: ProductOptions;
 }
 
-export interface StorageOption {
-  code: string;
-  label: string;
+export interface ProductOptions {
+  colors: ProductOption[];
+  storages: ProductOption[];
 }
 
-export interface ColorOption {
-  code: string;
-  label: string;
-  hex: string;
-}
-
-export interface ProductResponse {
-  products: Product[];
-  total: number;
+export interface ProductOption {
+  code: number;
+  name: string;
 }

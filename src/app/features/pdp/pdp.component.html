@@ -12,10 +12,12 @@
   } @else if (product()) {
     <div class="pdp__content">
       <div class="pdp__left">
-        <app-image
-          [imageUrl]="product()!.imageUrl"
-          [alt]="product()!.model"
-        />
+        @if (product()!.imgUrl) {
+          <app-image
+            [imageUrl]="product()!.imgUrl"
+            [alt]="product()!.model"
+          />
+        }
       </div>
       <div class="pdp__right">
         <app-description [product]="product()!" />

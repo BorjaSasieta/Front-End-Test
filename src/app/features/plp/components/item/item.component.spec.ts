@@ -8,20 +8,11 @@ describe('ItemComponent', () => {
   let fixture: ComponentFixture<ItemComponent>;
 
   const mockProduct: Product = {
-    id: 1,
-    brand: 'Samsung',
-    model: 'Galaxy S21',
-    price: 899,
-    cpu: 'Exynos 2100',
-    ram: '8GB',
-    os: 'Android 11',
-    displayResolution: '2400x1080',
-    battery: '4000mAh',
-    camera: '12MP + 64MP + 12MP',
-    dimensions: '151.7 x 71.2 x 7.9 mm',
-    imageUrl: 'https://example.com/s21.jpg',
-    storageOptions: [{ code: '128gb', label: '128GB' }],
-    colorOptions: [{ code: 'black', label: 'Negro', hex: '#000' }]
+    id: 'ZmGrkLRPXOTpxsU4jjAcv',
+    brand: 'Acer',
+    model: 'Iconia Talk S',
+    price: '170',
+    imgUrl: 'https://itx-frontend-test.onrender.com/images/ZmGrkLRPXOTpxsU4jjAcv.jpg'
   };
 
   beforeEach(async () => {
@@ -42,29 +33,29 @@ describe('ItemComponent', () => {
 
   it('should display product brand', () => {
     const compiled = fixture.nativeElement as HTMLElement;
-    expect(compiled.querySelector('.item__brand')?.textContent).toContain('Samsung');
+    expect(compiled.querySelector('.item__brand')?.textContent).toContain('Acer');
   });
 
   it('should display product model', () => {
     const compiled = fixture.nativeElement as HTMLElement;
-    expect(compiled.querySelector('.item__model')?.textContent).toContain('Galaxy S21');
+    expect(compiled.querySelector('.item__model')?.textContent).toContain('Iconia Talk S');
   });
 
   it('should display formatted product price', () => {
     const compiled = fixture.nativeElement as HTMLElement;
-    expect(compiled.querySelector('.item__price')?.textContent).toContain('899');
+    expect(compiled.querySelector('.item__price')?.textContent).toContain('170');
   });
 
   it('should have link to product detail', () => {
     const compiled = fixture.nativeElement as HTMLElement;
     const link = compiled.querySelector('a');
-    expect(link?.getAttribute('href')).toBe('/phones/1');
+    expect(link?.getAttribute('href')).toBe('/phones/ZmGrkLRPXOTpxsU4jjAcv');
   });
 
   it('should display product image', () => {
     const compiled = fixture.nativeElement as HTMLElement;
     const img = compiled.querySelector('img');
-    expect(img?.getAttribute('src')).toBe('https://example.com/s21.jpg');
-    expect(img?.getAttribute('alt')).toBe('Galaxy S21');
+    expect(img?.getAttribute('src')).toBe('https://itx-frontend-test.onrender.com/images/ZmGrkLRPXOTpxsU4jjAcv.jpg');
+    expect(img?.getAttribute('alt')).toBe('Iconia Talk S');
   });
 });

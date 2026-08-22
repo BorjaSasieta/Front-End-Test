@@ -16,7 +16,7 @@ import { ActionsComponent } from './components/actions/actions.component';
 export class PdpComponent implements OnInit {
   private readonly productService = inject(ProductService);
 
-  readonly id = input<number>(0);
+  readonly id = input<string>('');
 
   readonly product = signal<Product | null>(null);
   readonly loading = signal(true);

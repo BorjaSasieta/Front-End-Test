@@ -22,17 +22,17 @@ export class ActionsComponent implements OnInit {
   addedSignal = signal(false);
 
   ngOnInit(): void {
-    const storages = this.product().storageOptions;
-    const colors = this.product().colorOptions;
-    if (storages.length) this.selectedStorage = storages[0].code;
-    if (colors.length) this.selectedColor = colors[0].code;
+    const storages = this.product().options?.storages;
+    const colors = this.product().options?.colors;
+    if (storages?.length) this.selectedStorage = String(storages[0].code);
+    if (colors?.length) this.selectedColor = String(colors[0].code);
   }
 
   addToCart(): void {
     this.adding.set(true);
 
     this.cartService.addToCart({
-      productId: this.product().id,
+      id: this.product().id,
       colorCode: this.selectedColor,
       storageCode: this.selectedStorage
     }).subscribe({

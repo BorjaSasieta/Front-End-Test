@@ -15,36 +15,18 @@ describe('PlpComponent', () => {
 
   const mockProducts: Product[] = [
     {
-      id: 1,
-      brand: 'Samsung',
-      model: 'Galaxy S21',
-      price: 899,
-      cpu: 'Exynos 2100',
-      ram: '8GB',
-      os: 'Android 11',
-      displayResolution: '2400x1080',
-      battery: '4000mAh',
-      camera: '12MP + 64MP + 12MP',
-      dimensions: '151.7 x 71.2 x 7.9 mm',
-      imageUrl: 'https://example.com/s21.jpg',
-      storageOptions: [{ code: '128gb', label: '128GB' }],
-      colorOptions: [{ code: 'black', label: 'Negro', hex: '#000' }]
+      id: 'ZmGrkLRPXOTpxsU4jjAcv',
+      brand: 'Acer',
+      model: 'Iconia Talk S',
+      price: '170',
+      imgUrl: 'https://itx-frontend-test.onrender.com/images/ZmGrkLRPXOTpxsU4jjAcv.jpg'
     },
     {
-      id: 2,
+      id: 'cGjFJlmqNPIwU59AOcY8H',
       brand: 'Apple',
       model: 'iPhone 13',
-      price: 999,
-      cpu: 'A15 Bionic',
-      ram: '4GB',
-      os: 'iOS 15',
-      displayResolution: '2532x1170',
-      battery: '3240mAh',
-      camera: '12MP + 12MP',
-      dimensions: '146.7 x 71.5 x 7.65 mm',
-      imageUrl: 'https://example.com/iphone13.jpg',
-      storageOptions: [{ code: '256gb', label: '256GB' }],
-      colorOptions: [{ code: 'blue', label: 'Azul', hex: '#0000FF' }]
+      price: '999',
+      imgUrl: 'https://itx-frontend-test.onrender.com/images/cGjFJlmqNPIwU59AOcY8H.jpg'
     }
   ];
 
@@ -82,9 +64,9 @@ describe('PlpComponent', () => {
   });
 
   it('should filter products by brand', () => {
-    component.onSearch('Samsung');
+    component.onSearch('Acer');
     expect(component.filteredProducts().length).toBe(1);
-    expect(component.filteredProducts()[0].brand).toBe('Samsung');
+    expect(component.filteredProducts()[0].brand).toBe('Acer');
   });
 
   it('should filter products by model', () => {
@@ -94,7 +76,7 @@ describe('PlpComponent', () => {
   });
 
   it('should show all products when search is empty', () => {
-    component.onSearch('Samsung');
+    component.onSearch('Acer');
     expect(component.filteredProducts().length).toBe(1);
 
     component.onSearch('');

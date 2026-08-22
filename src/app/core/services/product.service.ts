@@ -22,7 +22,7 @@ export class ProductService {
     );
   }
 
-  getProductById(id: number): Observable<Product> {
+  getProductById(id: string): Observable<Product> {
     const cacheKey = `product_${id}`;
     const cached = this.cache.get<Product>(cacheKey);
     if (cached) return of(cached);
