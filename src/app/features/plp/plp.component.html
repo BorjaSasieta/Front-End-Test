@@ -1,7 +1,9 @@
 <div class="plp container">
   <div class="plp__header">
     <h1 class="plp__title">Nuestros Móviles</h1>
-    <app-search (searchChange)="onSearch($event)" />
+    <div class="plp__search">
+      <app-search (searchChange)="onSearch($event)" />
+    </div>
   </div>
 
   @if (loading()) {

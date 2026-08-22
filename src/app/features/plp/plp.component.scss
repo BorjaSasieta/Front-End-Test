@@ -4,9 +4,11 @@
 
 .plp__header {
   display: flex;
-  flex-direction: column;
-  gap: 24px;
-  margin-bottom: 32px;
+  flex-direction: space-between;
+  gap: 1rem;
+  align-items: center;
+  flex-wrap: nowrap;
+  margin-bottom: 10px;
 }
 
 .plp__title {
@@ -14,6 +16,28 @@
   font-weight: 700;
   color: var(--text);
   margin: 0;
+}
+
+.plp__search {
+  float: none;
+  clear: none;
+  margin-left: auto;
+}
+
+@media (max-width: 640px) {
+  .plp {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0.5rem;
+  }
+ 
+  .plp__title {
+    text-align: left;
+  }
+ 
+  .plp__search {
+    width: 100%;
+  }
 }
 
 .plp__grid {

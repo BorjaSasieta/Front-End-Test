@@ -1,29 +1,41 @@
 <div class="actions">
   @if (product().options?.storages?.length) {
     <div class="actions__group">
-      <label class="actions__label">Almacenamiento</label>
-      <select
-        class="actions__select"
-        [(ngModel)]="selectedStorage"
-      >
+      <h4 class="actions__label">Almacenamiento</h4>
+      <div class="actions__options">
         @for (storage of product().options!.storages; track storage.code) {
-          <option [value]="storage.code">{{ storage.name }}</option>
+          <button
+            type="button"
+            class="actions__option"
+            [class.selected]="selectedStorage === storage.code.toString()"
+            [attr.aria-pressed]="selectedStorage === storage.code.toString()"
+            (click)="selectedStorage = storage.code.toString()"
+            [disabled]="adding()"
+          >
+            {{ storage.name }}
+          </button>
         }
-      </select>
+      </div>
     </div>
   }
 
   @if (product().options?.colors?.length) {
     <div class="actions__group">
-      <label class="actions__label">Color</label>
-      <select
-        class="actions__select"
-        [(ngModel)]="selectedColor"
-      >
+      <h4 class="actions__label">Color</h4>
+      <div class="actions__options">
         @for (color of product().options!.colors; track color.code) {
-          <option [value]="color.code">{{ color.name }}</option>
+          <button
+            type="button"
+            class="actions__option"
+            [class.selected]="selectedColor === color.code.toString()"
+            [attr.aria-pressed]="selectedColor === color.code.toString()"
+            (click)="selectedColor = color.code.toString()"
+            [disabled]="adding()"
+          >
+            {{ color.name }}
+          </button>
         }
-      </select>
+      </div>
     </div>
   }
 
@@ -41,6 +53,6 @@
   </button>
 
   @if (addedSignal()) {
-    <p class="actions__success">&#10003; Producto añadido correctamente</p>
+    <p class="actions__success">✓ Producto añadido correctamente</p>
   }
 </div>
