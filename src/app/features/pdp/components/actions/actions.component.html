@@ -51,8 +51,20 @@
       Añadir a la cesta
     }
   </button>
-
-  @if (addedSignal()) {
-    <p class="actions__success">✓ Producto añadido correctamente</p>
-  }
 </div>
+
+@if (popupMessage()) {
+  <div class="popup-overlay" (click)="closePopup()">
+    <div class="popup" [class.popup--success]="popupType() === 'success'" [class.popup--error]="popupType() === 'error'" (click)="$event.stopPropagation()">
+      <span class="popup__icon">
+        @if (popupType() === 'success') {
+          &#10004;
+        } @else {
+          &#9888;
+        }
+      </span>
+      <p class="popup__message">{{ popupMessage() }}</p>
+      <button class="popup__close" (click)="closePopup()">Cerrar</button>
+    </div>
+  </div>
+}

@@ -4,12 +4,14 @@ import { provideHttpClient } from '@angular/common/http';
 import { ProductService } from './product.service';
 import { Product } from '../models/product.model';
 import { CacheService } from './cache.service';
+import { ProductState } from '../state/product.state';
 import { environment } from '../../../environments/environment';
 
 describe('ProductService', () => {
   let service: ProductService;
   let httpMock: HttpTestingController;
   let cacheService: CacheService;
+  let productState: ProductState;
 
   const mockProducts: Product[] = [
     {
@@ -24,7 +26,7 @@ describe('ProductService', () => {
       displayResolution: '720 x 1280 pixels',
       battery: '3400 mAh',
       primaryCamera: ['13 MP'],
-      dimentions: '191.7 x 101 x 9.4 mm',
+      dimensions: '191.7 x 101 x 9.4 mm',
       options: {
         colors: [{ code: 1000, name: 'Black' }],
         storages: [{ code: 2000, name: '16 GB' }, { code: 2001, name: '32 GB' }]
@@ -43,12 +45,14 @@ describe('ProductService', () => {
     TestBed.configureTestingModule({
       providers: [
         provideHttpClient(),
-        provideHttpClientTesting()
+        provideHttpClientTesting(),
+        ProductState
       ]
     });
     service = TestBed.inject(ProductService);
     httpMock = TestBed.inject(HttpTestingController);
     cacheService = TestBed.inject(CacheService);
+    productState = TestBed.inject(ProductState);
     cacheService.clear();
   });
 
@@ -71,6 +75,16 @@ describe('ProductService', () => {
       const req = httpMock.expectOne(`${environment.apiUrl}/api/product`);
       expect(req.request.method).toBe('GET');
       req.flush(mockProducts);
+    });
+
+    it('should update state with products', () => {
+      service.getProducts().subscribe();
+
+      const req = httpMock.expectOne(`${environment.apiUrl}/api/product`);
+      req.flush(mockProducts);
+
+      expect(productState.products().length).toBe(2);
+      expect(productState.loading()).toBe(false);
     });
 
     it('should return cached products on second call', () => {
@@ -105,6 +119,16 @@ describe('ProductService', () => {
       const req = httpMock.expectOne(`${environment.apiUrl}/api/product/ZmGrkLRPXOTpxsU4jjAcv`);
       expect(req.request.method).toBe('GET');
       req.flush(mockProducts[0]);
+    });
+
+    it('should update state with selected product', () => {
+      service.getProductById('ZmGrkLRPXOTpxsU4jjAcv').subscribe();
+
+      const req = httpMock.expectOne(`${environment.apiUrl}/api/product/ZmGrkLRPXOTpxsU4jjAcv`);
+      req.flush(mockProducts[0]);
+
+      expect(productState.selectedProduct()).toEqual(mockProducts[0]);
+      expect(productState.loading()).toBe(false);
     });
 
     it('should return cached product on second call', () => {

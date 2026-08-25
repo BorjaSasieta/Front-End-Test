@@ -10,8 +10,8 @@ export interface Product {
   displayResolution?: string;
   battery?: string;
   primaryCamera?: string | string[];
-  secondaryCmera?: string[];
-  dimentions?: string;
+  secondaryCamera?: string[];
+  dimensions?: string;
   internalMemory?: string[];
   options?: ProductOptions;
 }

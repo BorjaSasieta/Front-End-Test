@@ -10,8 +10,8 @@
     <div class="header__right">
       <div class="header__cart">
         <span class="header__cart-icon">&#128722;</span>
-        @if (cartService.cartCount() > 0) {
-          <span class="header__cart-badge">{{ cartService.cartCount() }}</span>
+        @if (cartCount() > 0) {
+          <span class="header__cart-badge">{{ cartCount() }}</span>
         }
       </div>
     </div>

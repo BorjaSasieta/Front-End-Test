@@ -19,7 +19,8 @@ export class ActionsComponent implements OnInit {
   selectedStorage = '';
   selectedColor = '';
   adding = signal(false);
-  addedSignal = signal(false);
+  popupMessage = signal<string | null>(null);
+  popupType = signal<'success' | 'error'>('success');
 
   ngOnInit(): void {
     const storages = this.product().options?.storages;
@@ -29,6 +30,11 @@ export class ActionsComponent implements OnInit {
   }
 
   addToCart(): void {
+    if (!this.selectedStorage || !this.selectedColor) {
+      this.showPopup('Por favor, selecciona almacenamiento y color.', 'error');
+      return;
+    }
+
     this.adding.set(true);
 
     this.cartService.addToCart({
@@ -38,13 +44,23 @@ export class ActionsComponent implements OnInit {
     }).subscribe({
       next: () => {
         this.adding.set(false);
-        this.addedSignal.set(true);
         this.added.emit();
-        setTimeout(() => this.addedSignal.set(false), 3000);
+        this.showPopup('Producto añadido correctamente.', 'success');
       },
-      error: () => {
+      error: (error) => {
         this.adding.set(false);
+        this.showPopup(error.message || 'Error al añadir a la cesta.', 'error');
       }
     });
+  }
+
+  closePopup(): void {
+    this.popupMessage.set(null);
+  }
+
+  private showPopup(message: string, type: 'success' | 'error'): void {
+    this.popupType.set(type);
+    this.popupMessage.set(message);
+    setTimeout(() => this.popupMessage.set(null), 3000);
   }
 }

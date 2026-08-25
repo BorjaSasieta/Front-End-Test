@@ -12,4 +12,5 @@ import { BreadcrumbsComponent } from '../breadcrumbs/breadcrumbs.component';
 })
 export class HeaderComponent {
   readonly cartService = inject(CartService);
+  readonly cartCount = this.cartService.cartCount;
 }

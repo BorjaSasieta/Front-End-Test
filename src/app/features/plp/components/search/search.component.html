@@ -4,7 +4,14 @@
     type="text"
     class="search__input"
     placeholder="Buscar por marca o modelo..."
-    [ngModel]="searchTerm()"
-    (ngModelChange)="onSearch($event)"
+    [formControl]="searchControl"
+    [class.search__input--error]="error()"
+    aria-label="Buscar productos"
+    aria-describedby="search-error"
   />
+  @if (error()) {
+    <p class="search__error" id="search-error" role="alert">
+      {{ error() }}
+    </p>
+  }
 </div>
