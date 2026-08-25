@@ -9,11 +9,11 @@ interface CacheEntry<T> {
   providedIn: 'root'
 })
 export class CacheService {
-  private readonly TTL = 60 * 60 * 1000; // 1 hora en milisegundos
+  private readonly TTL = 60 * 60 * 1000;
   private readonly PREFIX = 'phone_store_';
 
   get<T>(key: string): T | null {
-    const stored = localStorage.getItem(this.PREFIX + key);
+    const stored = localStorage.getItem(`${this.PREFIX}${key}`);
     if (!stored) return null;
 
     try {
@@ -34,7 +34,7 @@ export class CacheService {
       data,
       timestamp: Date.now()
     };
-    localStorage.setItem(this.PREFIX + key, JSON.stringify(entry));
+    localStorage.setItem(`${this.PREFIX}${key}`, JSON.stringify(entry));
   }
 
   has(key: string): boolean {
@@ -42,16 +42,13 @@ export class CacheService {
   }
 
   remove(key: string): void {
-    localStorage.removeItem(this.PREFIX + key);
+    localStorage.removeItem(`${this.PREFIX}${key}`);
   }
 
   clear(): void {
-    const keys = Object.keys(localStorage);
-    keys.forEach(key => {
-      if (key.startsWith(this.PREFIX)) {
-        localStorage.removeItem(key);
-      }
-    });
+    Object.keys(localStorage)
+      .filter(key => key.startsWith(this.PREFIX))
+      .forEach(key => localStorage.removeItem(key));
   }
 
   private isExpired(timestamp: number): boolean {

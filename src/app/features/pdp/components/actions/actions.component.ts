@@ -1,13 +1,13 @@
 import { Component, ChangeDetectionStrategy, input, output, signal, inject, OnInit } from '@angular/core';
-import { FormsModule } from '@angular/forms';
 import { Product } from '../../../../core/models/product.model';
 import { CartService } from '../../../../core/services/cart.service';
+
+const POPUP_DURATION_MS = 3000;
 
 @Component({
   selector: 'app-actions',
   standalone: true,
   changeDetection: ChangeDetectionStrategy.OnPush,
-  imports: [FormsModule],
   templateUrl: './actions.component.html',
   styleUrls: ['./actions.component.scss']
 })
@@ -62,6 +62,6 @@ export class ActionsComponent implements OnInit {
   private showPopup(message: string, type: 'success' | 'error'): void {
     this.popupType.set(type);
     this.popupMessage.set(message);
-    setTimeout(() => this.popupMessage.set(null), 3000);
+    setTimeout(() => this.popupMessage.set(null), POPUP_DURATION_MS);
   }
 }

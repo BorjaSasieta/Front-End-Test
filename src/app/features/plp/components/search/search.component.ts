@@ -1,7 +1,11 @@
 import { Component, ChangeDetectionStrategy, output, signal } from '@angular/core';
 import { ReactiveFormsModule, FormControl, Validators } from '@angular/forms';
 import { debounceTime, distinctUntilChanged } from 'rxjs';
-import { toSignal } from '@angular/core/rxjs-interop';
+
+const DEBOUNCE_MS = 300;
+const MAX_SEARCH_LENGTH = 50;
+const SEARCH_PATTERN = /^[a-zA-ZáéíóúñüÁÉÍÓÚÑÜ\s]*$/;
+const SEARCH_ERROR_MESSAGE = `Solo se permiten letras y espacios (máximo ${MAX_SEARCH_LENGTH} caracteres).`;
 
 @Component({
   selector: 'app-search',
@@ -16,22 +20,21 @@ export class SearchComponent {
 
   readonly searchControl = new FormControl('', {
     validators: [
-      Validators.maxLength(50),
-      Validators.pattern(/^[a-zA-ZáéíóúñüÁÉÍÓÚÑÜ\s]*$/)
+      Validators.maxLength(MAX_SEARCH_LENGTH),
+      Validators.pattern(SEARCH_PATTERN)
     ],
     nonNullable: true
   });
 
-  readonly searchTerm = toSignal(this.searchControl.valueChanges, { initialValue: '' });
   readonly error = signal<string | null>(null);
 
   constructor() {
     this.searchControl.valueChanges.pipe(
-      debounceTime(300),
+      debounceTime(DEBOUNCE_MS),
       distinctUntilChanged()
     ).subscribe(value => {
       if (this.searchControl.invalid && value.length > 0) {
-        this.error.set('Solo se permiten letras y espacios (máximo 50 caracteres).');
+        this.error.set(SEARCH_ERROR_MESSAGE);
         return;
       }
 

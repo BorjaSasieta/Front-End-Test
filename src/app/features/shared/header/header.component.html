@@ -8,7 +8,7 @@
       <app-breadcrumbs />
     </div>
     <div class="header__right">
-      <div class="header__cart" role="status" aria-live="polite" [aria-label]="'Carrito de compras: ' + cartCount() + ' artículos'">
+      <div class="header__cart" role="status" aria-live="polite" [aria-label]="cartLabel()">
         <span class="header__cart-icon" aria-hidden="true">&#128722;</span>
         @if (cartCount() > 0) {
           <span class="header__cart-badge" aria-hidden="true">{{ cartCount() }}</span>

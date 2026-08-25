@@ -1,4 +1,4 @@
-import { Component, ChangeDetectionStrategy, inject } from '@angular/core';
+import { Component, ChangeDetectionStrategy, inject, computed } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { CartService } from '../../../core/services/cart.service';
 import { BreadcrumbsComponent } from '../breadcrumbs/breadcrumbs.component';
@@ -12,6 +12,8 @@ import { BreadcrumbsComponent } from '../breadcrumbs/breadcrumbs.component';
   styleUrls: ['./header.component.scss']
 })
 export class HeaderComponent {
-  readonly cartService = inject(CartService);
+  private readonly cartService = inject(CartService);
+
   readonly cartCount = this.cartService.cartCount;
+  readonly cartLabel = computed(() => `Carrito de compras: ${this.cartCount()} artículos`);
 }

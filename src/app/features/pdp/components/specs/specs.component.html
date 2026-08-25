@@ -31,10 +31,10 @@
         <span class="specs__value">{{ product().battery }}</span>
       </div>
     }
-    @if (product().primaryCamera) {
+    @if (product().primaryCamera; as camera) {
       <div class="specs__item">
         <span class="specs__label">Cámaras</span>
-        <span class="specs__value">{{ formatCamera(product().primaryCamera!) }}</span>
+        <span class="specs__value">{{ formatCamera(camera) }}</span>
       </div>
     }
     @if (product().dimensions) {

@@ -30,7 +30,7 @@ export class CartService {
         });
         this.cartState.setLoading(false);
       }),
-      catchError(error => {
+      catchError((error: unknown) => {
         const appError = handleError(error);
         this.cartState.setError(appError.message);
         return throwError(() => appError);

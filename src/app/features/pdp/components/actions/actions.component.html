@@ -1,10 +1,10 @@
-<div class="actions" role="region" aria-label="Opciones de compra">
+<section class="actions" aria-label="Opciones de compra">
   @if (product().options?.storages?.length) {
     <div class="actions__group" role="radiogroup" aria-label="Seleccionar almacenamiento">
       <h4 class="actions__label" id="storage-label">Almacenamiento</h4>
       <div class="actions__options" aria-labelledby="storage-label">
         @for (storage of product().options!.storages; track storage.code) {
-          <button
+          <input
             type="button"
             class="actions__option"
             role="radio"
@@ -12,9 +12,8 @@
             [aria-checked]="selectedStorage === storage.code.toString()"
             (click)="selectedStorage = storage.code.toString()"
             [disabled]="adding()"
-          >
-            {{ storage.name }}
-          </button>
+            [value]="storage.name"
+          />
         }
       </div>
     </div>
@@ -25,7 +24,7 @@
       <h4 class="actions__label" id="color-label">Color</h4>
       <div class="actions__options" aria-labelledby="color-label">
         @for (color of product().options!.colors; track color.code) {
-          <button
+          <input
             type="button"
             class="actions__option"
             role="radio"
@@ -33,22 +32,21 @@
             [aria-checked]="selectedColor === color.code.toString()"
             (click)="selectedColor = color.code.toString()"
             [disabled]="adding()"
-          >
-            {{ color.name }}
-          </button>
+            [value]="color.name"
+          />
         }
       </div>
     </div>
   }
 
   <button
-    type="button"
-    class="actions__button"
-    [disabled]="adding()"
-    (click)="addToCart()"
-    [aria-busy]="adding()"
-    aria-label="Añadir producto a la cesta"
-  >
+  type="button"
+  class="actions__button"
+  [disabled]="adding()"
+  (click)="addToCart()"
+  [attr.aria-busy]="adding()"
+  [attr.aria-label]="adding() ? 'Añadiendo...' : 'Añadir a la cesta'"
+>
     @if (adding()) {
       <span class="actions__spinner" aria-hidden="true"></span>
       Añadiendo...
@@ -56,10 +54,10 @@
       Añadir a la cesta
     }
   </button>
-</div>
+</section>
 
 @if (popupMessage()) {
-  <div class="popup-overlay" (click)="closePopup()" (keyup.escape)="closePopup()" role="dialog" aria-modal="true" [aria-label]="popupType() === 'success' ? 'Éxito' : 'Error'">
+  <div class="popup-overlay" (click)="closePopup()" (keyup.escape)="closePopup()" aria-modal="true" [aria-label]="popupType() === 'success' ? 'Éxito' : 'Error'">
     <div class="popup" [class.popup--success]="popupType() === 'success'" [class.popup--error]="popupType() === 'error'" (click)="$event.stopPropagation()" (keyup.escape)="closePopup()">
       <span class="popup__icon" aria-hidden="true">
         @if (popupType() === 'success') {
@@ -68,7 +66,7 @@
           &#9888;
         }
       </span>
-      <p class="popup__message" role="status" [aria-live]="popupType() === 'success' ? 'polite' : 'assertive'">{{ popupMessage() }}</p>
+      <output class="popup__message" [aria-live]="popupType() === 'success' ? 'polite' : 'assertive'">{{ popupMessage() }}</output>
       <button type="button" class="popup__close" (click)="closePopup()" aria-label="Cerrar diálogo">Cerrar</button>
     </div>
   </div>

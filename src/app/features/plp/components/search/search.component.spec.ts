@@ -40,12 +40,6 @@ describe('SearchComponent', () => {
     expect(component.searchChange.emit).toHaveBeenCalledWith('Samsung');
   });
 
-  it('should update search term signal', () => {
-    component.searchControl.setValue('iPhone');
-    vi.advanceTimersByTime(300);
-    expect(component.searchTerm()).toBe('iPhone');
-  });
-
   it('should validate max length', () => {
     const longString = 'a'.repeat(51);
     component.searchControl.setValue(longString);
