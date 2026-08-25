@@ -56,6 +56,6 @@ describe('ItemComponent', () => {
     const compiled = fixture.nativeElement as HTMLElement;
     const img = compiled.querySelector('img');
     expect(img?.getAttribute('src')).toBe('https://itx-frontend-test.onrender.com/images/ZmGrkLRPXOTpxsU4jjAcv.jpg');
-    expect(img?.getAttribute('alt')).toBe('Iconia Talk S');
+    expect(img?.getAttribute('alt')).toBe('Acer Iconia Talk S');
   });
 });

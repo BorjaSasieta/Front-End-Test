@@ -1,4 +1,4 @@
-<div class="plp container">
+<main class="plp container">
   <div class="plp__header">
     <h1 class="plp__title">Nuestros Móviles</h1>
     <div class="plp__search">
@@ -7,24 +7,24 @@
   </div>
 
   @if (loading()) {
-    <div class="plp__loading">
-      <span class="plp__spinner"></span>
+    <div class="plp__loading" role="status" aria-live="polite">
+      <span class="plp__spinner" aria-hidden="true"></span>
       <p>Cargando productos...</p>
     </div>
   } @else if (error()) {
-    <div class="plp__error">
+    <div class="plp__error" role="alert" aria-live="assertive">
       <p>{{ error() }}</p>
-      <button (click)="loadProducts()">Reintentar</button>
+      <button type="button" (click)="loadProducts()" aria-label="Reintentar carga de productos">Reintentar</button>
     </div>
   } @else if (filteredProducts().length === 0) {
-    <div class="plp__empty">
+    <div class="plp__empty" role="status">
       <p>No se encontraron productos.</p>
     </div>
   } @else {
-    <div class="plp__grid">
+    <div class="plp__grid" role="list" aria-label="Lista de productos">
       @for (product of filteredProducts(); track product.id) {
-        <app-item [product]="product" />
+        <app-item [product]="product" role="listitem" />
       }
     </div>
   }
-</div>
+</main>

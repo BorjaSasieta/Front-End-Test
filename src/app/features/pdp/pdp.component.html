@@ -1,13 +1,13 @@
-<div class="pdp container">
+<main class="pdp container">
   @if (loading()) {
-    <div class="pdp__loading">
-      <span class="pdp__spinner"></span>
+    <div class="pdp__loading" role="status" aria-live="polite">
+      <span class="pdp__spinner" aria-hidden="true"></span>
       <p>Cargando producto...</p>
     </div>
   } @else if (error()) {
-    <div class="pdp__error">
+    <div class="pdp__error" role="alert" aria-live="assertive">
       <p>{{ error() }}</p>
-      <a routerLink="/phones">Volver al listado</a>
+      <a routerLink="/phones" aria-label="Volver al listado de productos">Volver al listado</a>
     </div>
   } @else if (product()) {
     <div class="pdp__description">
@@ -28,7 +28,7 @@
       </div>
     </div>
     <div class="pdp__back">
-      <a routerLink="/phones" class="pdp__back-link">&larr; Volver al listado</a>
+      <a routerLink="/phones" class="pdp__back-link" aria-label="Volver al listado de productos">&larr; Volver al listado</a>
     </div>
   }
-</div>
+</main>

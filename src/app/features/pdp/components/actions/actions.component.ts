@@ -1,4 +1,4 @@
-import { Component, input, output, signal, inject, OnInit } from '@angular/core';
+import { Component, ChangeDetectionStrategy, input, output, signal, inject, OnInit } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { Product } from '../../../../core/models/product.model';
 import { CartService } from '../../../../core/services/cart.service';
@@ -6,6 +6,7 @@ import { CartService } from '../../../../core/services/cart.service';
 @Component({
   selector: 'app-actions',
   standalone: true,
+  changeDetection: ChangeDetectionStrategy.OnPush,
   imports: [FormsModule],
   templateUrl: './actions.component.html',
   styleUrls: ['./actions.component.scss']

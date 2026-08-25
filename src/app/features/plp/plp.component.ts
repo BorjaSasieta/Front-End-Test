@@ -1,4 +1,4 @@
-import { Component, inject, OnInit } from '@angular/core';
+import { Component, ChangeDetectionStrategy, inject, OnInit } from '@angular/core';
 import { ProductService } from '../../core/services/product.service';
 import { ProductState } from '../../core/state/product.state';
 import { SearchComponent } from './components/search/search.component';
@@ -7,6 +7,7 @@ import { ItemComponent } from './components/item/item.component';
 @Component({
   selector: 'app-plp',
   standalone: true,
+  changeDetection: ChangeDetectionStrategy.OnPush,
   imports: [SearchComponent, ItemComponent],
   templateUrl: './plp.component.html',
   styleUrls: ['./plp.component.scss']

@@ -1,4 +1,4 @@
-import { Component, inject, input, OnInit } from '@angular/core';
+import { Component, ChangeDetectionStrategy, inject, input, OnInit } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { ProductService } from '../../core/services/product.service';
 import { ProductState } from '../../core/state/product.state';
@@ -10,6 +10,7 @@ import { ActionsComponent } from './components/actions/actions.component';
 @Component({
   selector: 'app-pdp',
   standalone: true,
+  changeDetection: ChangeDetectionStrategy.OnPush,
   imports: [RouterLink, ImageComponent, DescriptionComponent, SpecsComponent, ActionsComponent],
   templateUrl: './pdp.component.html',
   styleUrls: ['./pdp.component.scss']

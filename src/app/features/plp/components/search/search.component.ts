@@ -1,4 +1,4 @@
-import { Component, output, signal } from '@angular/core';
+import { Component, ChangeDetectionStrategy, output, signal } from '@angular/core';
 import { ReactiveFormsModule, FormControl, Validators } from '@angular/forms';
 import { debounceTime, distinctUntilChanged } from 'rxjs';
 import { toSignal } from '@angular/core/rxjs-interop';
@@ -6,6 +6,7 @@ import { toSignal } from '@angular/core/rxjs-interop';
 @Component({
   selector: 'app-search',
   standalone: true,
+  changeDetection: ChangeDetectionStrategy.OnPush,
   imports: [ReactiveFormsModule],
   templateUrl: './search.component.html',
   styleUrls: ['./search.component.scss']

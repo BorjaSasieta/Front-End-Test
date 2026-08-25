@@ -1,17 +1,17 @@
 <header class="header">
   <div class="header__content container">
     <div class="header__left">
-      <a routerLink="/" class="header__logo">
-        <span class="header__logo-icon">&#128241;</span>
+      <a routerLink="/" class="header__logo" aria-label="Phone Store - Ir al inicio">
+        <span class="header__logo-icon" aria-hidden="true">&#128241;</span>
         <span class="header__logo-text">Phone Store</span>
       </a>
       <app-breadcrumbs />
     </div>
     <div class="header__right">
-      <div class="header__cart">
-        <span class="header__cart-icon">&#128722;</span>
+      <div class="header__cart" role="status" aria-live="polite" [aria-label]="'Carrito de compras: ' + cartCount() + ' artículos'">
+        <span class="header__cart-icon" aria-hidden="true">&#128722;</span>
         @if (cartCount() > 0) {
-          <span class="header__cart-badge">{{ cartCount() }}</span>
+          <span class="header__cart-badge" aria-hidden="true">{{ cartCount() }}</span>
         }
       </div>
     </div>

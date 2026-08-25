@@ -1,9 +1,10 @@
-import { Component, input } from '@angular/core';
+import { Component, ChangeDetectionStrategy, input } from '@angular/core';
 import { Product } from '../../../../core/models/product.model';
 
 @Component({
   selector: 'app-specs',
   standalone: true,
+  changeDetection: ChangeDetectionStrategy.OnPush,
   templateUrl: './specs.component.html',
   styleUrls: ['./specs.component.scss']
 })

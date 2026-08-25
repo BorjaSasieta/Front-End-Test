@@ -1,7 +1,7 @@
-<a [routerLink]="['/phones', product().id]" class="item">
+<a [routerLink]="['/phones', product().id]" class="item" [aria-label]="product().brand + ' ' + product().model + ', ' + product().price + ' euros'">
   <div class="item__image-wrapper">
     @if (product().imgUrl) {
-      <img [src]="product().imgUrl" [alt]="product().model" class="item__image" />
+      <img [src]="product().imgUrl" [alt]="product().brand + ' ' + product().model" class="item__image" loading="lazy" />
     }
   </div>
   <div class="item__info">
